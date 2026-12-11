@@ -24,7 +24,7 @@
     letter-spacing:0.05em; text-transform:uppercase; transition:all .2s;}
   .tab.active, .tab:hover{background:var(--ivory); color:var(--wine-dark); border-color:var(--ivory);}
   .filters{background:var(--white); border-bottom:1px solid var(--grey); padding:20px 0;
-    position:sticky; top:0; z-index:10; box-shadow:0 2px 12px rgba(39,38,41,0.04);}
+    position:sticky; top:0; z-index:50; box-shadow:0 2px 12px rgba(39,38,41,0.04);}
   .filter-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:10px;}
   .filter-row:last-child{margin-bottom:0;}
   .filter-label{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); min-width:80px;}
@@ -68,7 +68,48 @@
   .scenario-badge.ab{background:#f7efe1; color:var(--warn);}
   .empty{text-align:center; padding:64px 24px; color:var(--muted); grid-column:1/-1;}
   footer{background:var(--wine-dark); color:#d9c7cf; text-align:center; padding:32px 24px; font-size:0.8rem;}
-  @media(max-width:600px){header h1{font-size:1.9rem;} .filter-label{min-width:100%;} .grid{grid-template-columns:1fr;}}
+  
+  @media(max-width:700px){
+    header { padding: 28px 16px 24px; }
+    header h1 { font-size: 1.7rem; }
+    header p { font-size: 0.8rem; }
+    .tabs { margin-top: 20px; gap: 6px; }
+    .tab { padding: 8px 14px; font-size: 0.75rem; }
+
+    /* Исправление для iPhone: убираем прилипание */
+    .filters {
+      position: relative; /* вместо sticky */
+      top: auto;
+      z-index: 1;
+      padding: 10px 0 12px;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--grey);
+      box-shadow: 0 4px 14px rgba(39,38,41,0.08);
+    }
+
+    .filter-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      gap: 8px;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .filter-label { min-width: auto; flex: 0 0 auto; font-size: 0.62rem; padding-right: 4px; }
+    .chip { flex: 0 0 auto; white-space: nowrap; padding: 5px 11px; font-size: 0.74rem; }
+
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0; }
+    .stat-card { padding: 14px 8px; }
+    .stat-card .num { font-size: 1.8rem; }
+    .stat-card .lbl { font-size: 0.62rem; }
+    .grid { grid-template-columns: 1fr; gap: 16px; margin: 20px 0 48px; }
+  }
 </style>
 </head>
 <body>
@@ -144,7 +185,7 @@ const universities = [
    career:"№1 target для JP Morgan EMEA; 177 в Goldman London",
    details:[["Путь (РФ)","11 классов → 1 год вуза"],["Путь (IB)","IB DP принимается"],["Стипендии","20–80% (need-based)"],["Сложность","Высокая"]],
    note:"Российский 11-летний аттестат не проходит: нужно 12 лет.",
-   img:{src:wiki("Bocconi-velodromo.jpg"), type:"campus"}, flag:"🇮🇹"},
+   img:{src:wiki("Bocconi-velodromo.jpg")}, flag:"🇮🇹"},
 
   {name:"Aalto University", country:"Финляндия", city:"Эспоо / Хельсинки", region:"Европа",
    scenarios:["A","B"], path:"direct", budget:"low", cost:"€12 000 / год",
@@ -152,7 +193,7 @@ const universities = [
    career:"Target для JP Morgan EMEA",
    details:[["Путь (РФ)","Аттестат + SAT (1350, матем. 700)"],["Путь (IB)","IB принимается"],["Стипендии","0–100%"],["Сложность","Средняя"]],
    note:"Реальный путь с российским аттестатом через SAT.",
-   img:{src:wiki("Otaniemi campus library.jpg"), type:"campus"}, flag:"🇫🇮"},
+   img:{src:wiki("Otaniemi campus library.jpg")}, flag:"🇫🇮"},
 
   {name:"Stockholm School of Economics", country:"Швеция", city:"Стокгольм", region:"Европа",
    scenarios:["A","B"], path:"direct", budget:"mid", cost:"уточняется для non-EU",
@@ -160,7 +201,7 @@ const universities = [
    career:"Semi-target; 26 в Goldman London",
    details:[["Путь (РФ)","Аттестат + SAT ≥1300"],["Путь (IB)","IB принимается"],["Стипендии","Доступны"],["Сложность","Средняя"]],
    note:"Российский диплом в списке стран есть.",
-   img:{src:wiki("Handelshögskolan (Sveavägen 65).jpg"), type:"campus"}, flag:"🇸🇪"},
+   img:{src:wiki("Handelshögskolan (Sveavägen 65).jpg")}, flag:"🇸🇪"},
 
   {name:"Erasmus University Rotterdam", country:"Нидерланды", city:"Роттердам", region:"Европа",
    scenarios:["A","B"], path:"direct", budget:"low", cost:"€13 500 / год",
@@ -168,7 +209,7 @@ const universities = [
    career:"Semi-target; 11 в Goldman London",
    details:[["Путь (РФ)","Аттестат + экзамен по математике"],["Путь (IB)","IB принимается"],["Стипендии","Ограниченные"],["Сложность","Средняя"]],
    note:"Российский аттестат принимается + мат. экзамен.",
-   img:{src:wiki("Erasmus Campus (47640186).jpeg"), type:"campus"}, flag:"🇳🇱"},
+   img:{src:wiki("Erasmus Campus (47640186).jpeg")}, flag:"🇳🇱"},
 
   {name:"Maastricht University", country:"Нидерланды", city:"Маастрихт", region:"Европа",
    scenarios:["A","B"], path:"direct", budget:"low", cost:"€13 000 / год",
@@ -176,7 +217,7 @@ const universities = [
    career:"Европейская бизнес-среда",
    details:[["Путь (РФ)","Аттестат + эссе"],["Путь (IB)","IB принимается"],["Стипендии","Ограниченные"],["Сложность","Средняя"]],
    note:"Индивидуальная оценка заявки.",
-   img:{src:wiki("UniMaas2019.jpg"), type:"campus"}, flag:"🇳🇱"},
+   img:{src:wiki("UniMaas2019.jpg")}, flag:"🇳🇱"},
 
   {name:"University of Groningen", country:"Нидерланды", city:"Гронинген", region:"Европа",
    scenarios:["A","B"], path:"direct", budget:"low", cost:"€14 000–14 400 / год",
@@ -184,7 +225,7 @@ const universities = [
    career:"Сильная академическая база",
    details:[["Путь (РФ)","Требует проверки (VWO)"],["Путь (IB)","IB принимается"],["Стипендии","Ограниченные"],["Сложность","Средняя"]],
    note:"Эквивалентность аттестата требует проверки.",
-   img:{src:wiki("Groningen Universität 1.jpg"), type:"campus"}, flag:"🇳🇱"},
+   img:{src:wiki("Groningen Universität 1.jpg")}, flag:"🇳🇱"},
 
   {name:"Tilburg University", country:"Нидерланды", city:"Тилбург", region:"Европа",
    scenarios:["A"], path:"direct", budget:"low", cost:"€13 400 / год",
@@ -192,7 +233,7 @@ const universities = [
    career:"Количественные дисциплины",
    details:[["Путь (РФ)","Аттестат ≠ VWO — не подходит"],["Путь (IB)","IB принимается"],["Стипендии","Ограниченные"],["Сложность","Высокая"]],
    note:"Не подходит для прямого поступления с аттестатом РФ.",
-   img:{src:wiki("Tilburg University campus.jpg"), type:"campus"}, flag:"🇳🇱"},
+   img:{src:wiki("Tilburg University campus.jpg")}, flag:"🇳🇱"},
 
   {name:"WU Vienna", country:"Австрия", city:"Вена", region:"Европа",
    scenarios:["A","B"], path:"direct", budget:"low", cost:"€1 500 / год",
@@ -200,7 +241,7 @@ const universities = [
    career:"Сильный бизнес-профиль",
    details:[["Путь (РФ)","Немецкий A2 + отбор"],["Путь (IB)","IB принимается"],["Стипендии","Отдельные"],["Сложность","Средняя"]],
    note:"Требуется немецкий A2.",
-   img:{src:wiki("WU Wien, Campus 8.JPG"), type:"campus"}, flag:"🇦🇹"},
+   img:{src:wiki("WU Wien, Campus 8.JPG")}, flag:"🇦🇹"},
 
   {name:"HKUST", country:"Гонконг", city:"Гонконг", region:"Азия",
    scenarios:["A","B"], path:"direct", budget:"mid", cost:"уточняется",
@@ -208,7 +249,7 @@ const universities = [
    career:"Азиатский финансовый рынок",
    details:[["Путь (РФ)","Аттестат + ЕГЭ (4.5+)"],["Путь (IB)","IB принимается"],["Стипендии","Есть"],["Сложность","Средняя"]],
    note:"Единственный чистый прямой путь с аттестатом РФ.",
-   img:{src:wiki("HKUST campus view looking from above.jpg"), type:"campus"}, flag:"🇭🇰"},
+   img:{src:wiki("HKUST campus view looking from above.jpg")}, flag:"🇭🇰"},
 
   {name:"University of St. Gallen", country:"Швейцария", city:"Санкт-Галлен", region:"Европа",
    scenarios:["A","B"], path:"year", budget:"mid", cost:"CHF 6 687 / год",
@@ -216,7 +257,7 @@ const universities = [
    career:"№1 target для JP Morgan EMEA; 44 в Goldman London",
    details:[["Путь (РФ)","2 года вуза + отбор"],["Путь (IB)","IB принимается"],["Стипендии","Есть"],["Сложность","Высокая"]],
    note:"Для аттестата РФ нужны 2 года университета.",
-   img:{src:wiki("Campus Luftbild.jpg"), type:"campus"}, flag:"🇨🇭"},
+   img:{src:wiki("Campus Luftbild.jpg")}, flag:"🇨🇭"},
 
   {name:"University of Warwick", country:"UK", city:"Ковентри", region:"UK",
    scenarios:["A","B"], path:"foundation", budget:"high", cost:"Foundation £27 150 + бакалавриат",
@@ -224,7 +265,7 @@ const universities = [
    career:"Target для JP Morgan London",
    details:[["Путь (РФ)","Только через Foundation"],["Путь (IB)","IB принимается"],["Стипендии","Полных почти нет"],["Сложность","Высокая"]],
    note:"Бюджет не проходит без полной стипендии.",
-   img:{src:wiki("University House - University of Warwick 12m08.JPG"), type:"campus"}, flag:"🇬🇧"},
+   img:{src:wiki("University House - University of Warwick 12m08.JPG")}, flag:"🇬🇧"},
 
   {name:"University of Manchester", country:"UK", city:"Манчестер", region:"UK",
    scenarios:["A","B"], path:"foundation", budget:"high", cost:"Foundation + £27 800–36 200 / год",
@@ -232,7 +273,7 @@ const universities = [
    career:"Semi-target для IB",
    details:[["Путь (РФ)","Только через Foundation"],["Путь (IB)","IB принимается"],["Стипендии","Полных почти нет"],["Сложность","Высокая"]],
    note:"Бюджет не проходит без полной стипендии.",
-   img:{src:wiki("UniversityofManchesterSkyline.jpg"), type:"campus"}, flag:"🇬🇧"},
+   img:{src:wiki("UniversityofManchesterSkyline.jpg")}, flag:"🇬🇧"},
 
   {name:"Harvard University", country:"США", city:"Кембридж, Массачусетс", region:"США",
    scenarios:["B"], path:"ib", budget:"high", cost:"Need-based aid (до 100%)",
@@ -240,7 +281,7 @@ const universities = [
    career:"Топ для финансов и инвестиций",
    details:[["Путь (IB)","IB DP + SAT + эссе"],["Стипендии","100% подтверждённой потребности"],["Сложность","Экстремально высокая"],["Для РФ","С аттестатом — закрыто"]],
    note:"Need-blind для иностранцев.",
-   img:{src:wiki("Harvard Yard, Dudesleeper (1).jpg"), type:"campus"}, flag:"🇺🇸"},
+   img:{src:wiki("Harvard Yard, Dudesleeper (1).jpg")}, flag:"🇺🇸"},
 
   {name:"MIT", country:"США", city:"Кембридж, Массачусетс", region:"США",
    scenarios:["B"], path:"ib", budget:"high", cost:"Need-based aid (до 100%)",
@@ -248,7 +289,7 @@ const universities = [
    career:"Количественная экономика, финансы",
    details:[["Путь (IB)","IB DP + SAT"],["Стипендии","100% подтверждённой потребности"],["Сложность","Экстремально высокая"],["Для РФ","С аттестатом — закрыто"]],
    note:"Need-blind для иностранцев.",
-   img:{src:wiki("MIT entrance.jpg"), type:"campus"}, flag:"🇺🇸"},
+   img:{src:wiki("MIT entrance.jpg")}, flag:"🇺🇸"},
 
   {name:"Stanford University", country:"США", city:"Стэнфорд, Калифорния", region:"США",
    scenarios:["B"], path:"ib", budget:"high", cost:"Need-based aid (need-aware)",
@@ -256,7 +297,7 @@ const universities = [
    career:"Предпринимательство, финансы",
    details:[["Путь (IB)","IB DP + SAT"],["Стипендии","Need-based, need-aware"],["Сложность","Экстремально высокая"],["Для РФ","С аттестатом — закрыто"]],
    note:"Need-aware для иностранцев.",
-   img:{src:wiki("Stanford University campus in 2016.jpg"), type:"campus"}, flag:"🇺🇸"},
+   img:{src:wiki("Stanford University campus in 2016.jpg")}, flag:"🇺🇸"},
 
   {name:"University of Oxford", country:"UK", city:"Оксфорд", region:"UK",
    scenarios:["B"], path:"ib", budget:"high", cost:"£35–60k / год",
@@ -264,7 +305,7 @@ const universities = [
    career:"Target для JP Morgan, Goldman",
    details:[["Путь (IB)","IB 39+, 766 HL"],["Стипендии","Ограничены"],["Сложность","Экстремально высокая"],["Для РФ","Аттестат не принимается"]],
    note:"С аттестатом РФ напрямую не поступить.",
-   img:{src:wiki("1 oxford aerial panorama 2016.jpg"), type:"campus"}, flag:"🇬🇧"},
+   img:{src:wiki("1 oxford aerial panorama 2016.jpg")}, flag:"🇬🇧"},
 
   {name:"University of Cambridge", country:"UK", city:"Кембридж", region:"UK",
    scenarios:["B"], path:"ib", budget:"high", cost:"£27–40k / год",
@@ -272,7 +313,7 @@ const universities = [
    career:"Target для JP Morgan, Goldman",
    details:[["Путь (IB)","IB 41–42, 776 HL"],["Стипендии","Ограничены"],["Сложность","Экстремально высокая"],["Для РФ","Аттестат не принимается"]],
    note:"С аттестатом РФ напрямую не поступить.",
-   img:{src:wiki("Cambridge University, St. John's College from Kitchen Bridge with the Bridge of Sighs to the right.jpg"), type:"campus"}, flag:"🇬🇧"},
+   img:{src:wiki("Cambridge University, St. John's College from Kitchen Bridge with the Bridge of Sighs to the right.jpg")}, flag:"🇬🇧"},
 
   {name:"London School of Economics (LSE)", country:"UK", city:"Лондон", region:"UK",
    scenarios:["B"], path:"ib", budget:"high", cost:"£41 900 / год",
@@ -280,7 +321,7 @@ const universities = [
    career:"Target для JP Morgan; 15% аналитиков JP Morgan London",
    details:[["Путь (IB)","IB принимается"],["Стипендии","Khodorkovsky Scholarship для РФ"],["Сложность","Очень высокая"],["Для РФ","Через IB/A-Level"]],
    note:"Есть стипендия для россиян.",
-   img:{src:wiki("Cdf on campus.jpg"), type:"campus"}, flag:"🇬🇧"},
+   img:{src:wiki("Cdf on campus.jpg")}, flag:"🇬🇧"},
 
   {name:"Imperial College London", country:"UK", city:"Лондон", region:"UK",
    scenarios:["B"], path:"ib", budget:"high", cost:"£44 800 / год",
@@ -288,7 +329,7 @@ const universities = [
    career:"Target для JP Morgan; 11% аналитиков JP Morgan London",
    details:[["Путь (IB)","IB 39+, 7 Math HL"],["Стипендии","До £15 000 / год"],["Сложность","Очень высокая"],["Для РФ","Через IB/A-Level"]],
    note:"Сильная количественная подготовка.",
-   img:{src:wiki("Imperial College London MMB 02.jpg"), type:"campus"}, flag:"🇬🇧"},
+   img:{src:wiki("Imperial College London MMB 02.jpg")}, flag:"🇬🇧"},
 
   {name:"University College London (UCL)", country:"UK", city:"Лондон", region:"UK",
    scenarios:["B"], path:"ib", budget:"high", cost:"£30–40k / год",
@@ -296,7 +337,7 @@ const universities = [
    career:"Target для финансового сектора Лондона",
    details:[["Путь (IB)","IB принимается"],["Стипендии","Ограничены"],["Сложность","Очень высокая"],["Для РФ","Через IB/A-Level"]],
    note:"С аттестатом РФ напрямую не поступить.",
-   img:{src:wiki("UCL Portico Building.jpg"), type:"campus"}, flag:"🇬🇧"},
+   img:{src:wiki("UCL Portico Building.jpg")}, flag:"🇬🇧"},
 
   {name:"HEC Paris", country:"Франция", city:"Жуи-ан-Жоза", region:"Европа",
    scenarios:["B"], path:"ib", budget:"high", cost:"€23 000–26 500 / год",
@@ -304,7 +345,7 @@ const universities = [
    career:"№1 target для JP Morgan EMEA; 74 в Goldman London",
    details:[["Путь (IB)","IB принимается"],["Стипендии","По нуждаемости"],["Сложность","Очень высокая"],["Для РФ","Через IB"]],
    note:"Совместная программа HEC–Bocconi.",
-   img:{src:wiki("HEC Paris entrée.JPG"), type:"campus"}, flag:"🇫🇷"},
+   img:{src:wiki("HEC Paris entrée.JPG")}, flag:"🇫🇷"},
 
   {name:"ESSEC Business School", country:"Франция", city:"Сержи / Париж", region:"Европа",
    scenarios:["B"], path:"ib", budget:"high", cost:"уточняется",
@@ -312,7 +353,7 @@ const universities = [
    career:"47 в Goldman London",
    details:[["Путь (IB)","IB принимается"],["Стипендии","Есть"],["Сложность","Высокая"],["Для РФ","Через IB"]],
    note:"Target-школа для IB.",
-   img:{src:wiki("Campus de l essec.JPG"), type:"campus"}, flag:"🇫🇷"},
+   img:{src:wiki("Campus de l essec.JPG")}, flag:"🇫🇷"},
 
   {name:"ESCP Business School", country:"Франция", city:"Париж", region:"Европа",
    scenarios:["B"], path:"ib", budget:"high", cost:"€26 800 / год",
@@ -320,7 +361,7 @@ const universities = [
    career:"40 в Goldman London",
    details:[["Путь (IB)","IB принимается"],["Стипендии","Есть"],["Сложность","Высокая"],["Для РФ","Через IB"]],
    note:"Есть направление Corporate Finance & IB.",
-   img:{src:wiki("Heubnerweg(8).JPG"), type:"campus"}, flag:"🇫🇷"},
+   img:{src:wiki("Heubnerweg(8).JPG")}, flag:"🇫🇷"},
 
   {name:"WHU – Otto Beisheim School of Management", country:"Германия", city:"Валлендар", region:"Европа",
    scenarios:["B"], path:"ib", budget:"mid", cost:"уточняется",
@@ -328,7 +369,7 @@ const universities = [
    career:"Target-школа в Германии",
    details:[["Путь (IB)","IB принимается"],["Стипендии","Есть"],["Сложность","Высокая"],["Для РФ","Через IB"]],
    note:"Сильная немецкая бизнес-школа.",
-   img:{src:wiki("Vallendar Marienburg 86.JPG"), type:"campus"}, flag:"🇩🇪"},
+   img:{src:wiki("Vallendar Marienburg 86.JPG")}, flag:"🇩🇪"},
 
   {name:"University of Mannheim", country:"Германия", city:"Мангейм", region:"Европа",
    scenarios:["B"], path:"ib", budget:"low", cost:"€1 500 / год + сбор",
@@ -336,7 +377,7 @@ const universities = [
    career:"Target для Goldman Frankfurt",
    details:[["Путь (IB)","IB принимается"],["Стипендии","Есть"],["Сложность","Высокая"],["Для РФ","Через IB"]],
    note:"Доступная стоимость при сильной репутации.",
-   img:{src:wiki("Haupteingang Uni Mannheim.jpg"), type:"campus"}, flag:"🇩🇪"},
+   img:{src:wiki("Haupteingang Uni Mannheim.jpg")}, flag:"🇩🇪"},
 
   {name:"Comillas ICADE", country:"Испания", city:"Мадрид", region:"Европа",
    scenarios:["B"], path:"ib", budget:"mid", cost:"уточняется",
@@ -344,7 +385,7 @@ const universities = [
    career:"Target для JP Morgan EMEA",
    details:[["Путь (IB)","IB принимается"],["Стипендии","Есть"],["Сложность","Высокая"],["Для РФ","Через IB"]],
    note:"Target-школа в Испании.",
-   img:{src:wiki("ICADE2021.jpg"), type:"campus"}, flag:"🇪🇸"}
+   img:{src:wiki("ICADE2021.jpg")}, flag:"🇪🇸"}
 ];
 
 const state = { scenario:"all", region:"all", budget:"all", exam:"all", path:"all" };
@@ -428,6 +469,16 @@ document.querySelectorAll(".chip").forEach(c => {
     c.classList.add("active");
     state[f] = c.dataset.value;
     render();
+  });
+});
+
+/* === Мобильная фиксация: не прыгать вверх при клике === */
+document.querySelectorAll(".chip").forEach(c => {
+  c.addEventListener("click", () => {
+    if (window.innerWidth <= 700) {
+      const y = window.scrollY;
+      requestAnimationFrame(() => window.scrollTo(0, y));
+    }
   });
 });
 
