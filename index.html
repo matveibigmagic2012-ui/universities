@@ -25,7 +25,7 @@
   .tab.active, .tab:hover{background:var(--ivory); color:var(--wine-dark); border-color:var(--ivory);}
   
   .filters{background:var(--white); border-bottom:1px solid var(--grey); padding:20px 0;
-    position: relative !important; top: auto !important; box-shadow:0 2px 12px rgba(39,38,41,0.04);}
+    box-shadow:0 2px 12px rgba(39,38,41,0.04);}
     
   .filter-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:10px;}
   .filter-row:last-child{margin-bottom:0;}
@@ -80,8 +80,17 @@
     
     .filters { padding: 10px 0 12px; background: var(--white); }
     .filter-label { display: none; }
-    .filter-row { flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
-    .chip { flex: 0 0 auto; font-size: 0.7rem; padding: 4px 8px; }
+    .filter-row { 
+      display: flex;
+      flex-wrap: nowrap; 
+      overflow-x: auto; 
+      gap: 8px; 
+      margin-bottom: 8px; 
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .chip { flex: 0 0 auto; font-size: 0.75rem; padding: 5px 12px; }
     
     .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0; }
     .stat-card { padding: 14px 8px; }
