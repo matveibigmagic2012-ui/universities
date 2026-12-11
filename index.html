@@ -23,8 +23,11 @@
     padding:10px 22px; border-radius:2px; cursor:pointer; font-size:0.85rem;
     letter-spacing:0.05em; text-transform:uppercase; transition:all .2s;}
   .tab.active, .tab:hover{background:var(--ivory); color:var(--wine-dark); border-color:var(--ivory);}
+  
+  /* Убрали sticky и top - теперь фильтры уезжают вверх */
   .filters{background:var(--white); border-bottom:1px solid var(--grey); padding:20px 0;
-    position:sticky; top:0; z-index:50; box-shadow:0 2px 12px rgba(39,38,41,0.04);}
+    z-index:50; box-shadow:0 2px 12px rgba(39,38,41,0.04);}
+    
   .filter-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:10px;}
   .filter-row:last-child{margin-bottom:0;}
   .filter-label{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); min-width:80px;}
@@ -76,16 +79,9 @@
     .tabs { margin-top: 20px; gap: 6px; }
     .tab { padding: 8px 14px; font-size: 0.75rem; }
 
-    /* Исправление для iPhone: убираем прилипание */
     .filters {
-      position: relative; /* вместо sticky */
-      top: auto;
-      z-index: 1;
       padding: 10px 0 12px;
-      background: rgba(255,255,255,0.97);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--grey);
+      background: var(--white);
       box-shadow: 0 4px 14px rgba(39,38,41,0.08);
     }
 
@@ -471,17 +467,6 @@ document.querySelectorAll(".chip").forEach(c => {
     render();
   });
 });
-
-/* === Мобильная фиксация: не прыгать вверх при клике === */
-document.querySelectorAll(".chip").forEach(c => {
-  c.addEventListener("click", () => {
-    if (window.innerWidth <= 700) {
-      const y = window.scrollY;
-      requestAnimationFrame(() => window.scrollTo(0, y));
-    }
-  });
-});
-
 renderStats();
 render();
 </script>
