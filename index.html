@@ -494,7 +494,8 @@ function matches(u){
   if(state.scenario !== "all" && !u.scenarios.includes(state.scenario)) return false;
   if(state.region !== "all" && u.region !== state.region) return false;
   if(state.budget !== "all" && u.budget !== state.budget) return false;
-  if(state.exam !== "all" && !u.exams.includes(state.exam)) return false;
+  // IB is also represented by the admission path, not only by the exams array.
+  if(state.exam !== "all" && !(state.exam === "IB" ? (u.path === "ib" || u.exams.includes("IB")) : u.exams.includes(state.exam))) return false;
   if(state.path !== "all" && u.path !== state.path) return false;
   return true;
 }
@@ -549,7 +550,7 @@ function renderStats(){
     {n:universities.filter(u=>u.scenarios.includes("B")).length, l:"Сценарий B (IB)"},
     {n:universities.filter(u=>u.budget==="low").length, l:"до €15k"},
     {n:universities.filter(u=>u.exams.includes("SAT")).length, l:"нужен SAT"},
-    {n:universities.filter(u=>u.exams.includes("IB")).length, l:"нужен IB"}
+    {n:universities.filter(u=>u.path === "ib" || u.exams.includes("IB")).length, l:"путь через IB"}
   ];
   document.getElementById("stats").innerHTML = stats.map(s => `<div class="stat-card"><div class="num">${s.n}</div><div class="lbl">${s.l}</div></div>`).join("");
 }
