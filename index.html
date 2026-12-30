@@ -1,705 +1,579 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Университеты: Экономика · Финансы · Бизнес</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      --wine:#702C45; --wine-dark:#481D2E; --ivory:#F5F2ED;
-      --grey:#E7E5E2; --charcoal:#272629; --muted:#77747A;
-      --white:#ffffff; --ok:#3d7a5a; --warn:#a67c3d; --bad:#a33b3b;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Университеты: Экономика · Финансы · Бизнес</title>
+<style>
+  :root{
+    --wine:#702C45; --wine-dark:#481D2E; --ivory:#F5F2ED;
+    --grey:#E7E5E2; --charcoal:#272629; --muted:#77747A;
+    --white:#ffffff; --ok:#3d7a5a; --warn:#a67c3d; --bad:#a33b3b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
+    background:var(--ivory); color:var(--charcoal); line-height:1.5; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; font-weight:600; letter-spacing:-0.01em;}
+  header{background:var(--wine-dark); color:var(--ivory); padding:48px 32px 40px; text-align:center;}
+  header h1{font-size:2.6rem; margin-bottom:8px;}
+  header p{color:#d9c7cf; font-size:0.95rem; letter-spacing:0.04em; text-transform:uppercase;}
+  .wrap{max-width:1200px; margin:0 auto; padding:0 24px;}
+  .tabs{display:flex; gap:8px; justify-content:center; margin:32px auto 0; flex-wrap:wrap;}
+  .tab{background:transparent; border:1px solid rgba(245,242,237,0.4); color:var(--ivory);
+    padding:10px 22px; border-radius:2px; cursor:pointer; font-size:0.85rem;
+    letter-spacing:0.05em; text-transform:uppercase; transition:all .2s;}
+  .tab.active, .tab:hover{background:var(--ivory); color:var(--wine-dark); border-color:var(--ivory);}
+  
+  .filters{background:var(--white); border-bottom:1px solid var(--grey); padding:20px 0;
+    box-shadow:0 2px 12px rgba(39,38,41,0.04);}
+    
+  .filter-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:10px;}
+  .filter-row:last-child{margin-bottom:0;}
+  .filter-label{font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); min-width:80px;}
+  .chip{background:var(--ivory); border:1px solid var(--grey); color:var(--charcoal);
+    padding:6px 14px; border-radius:2px; cursor:pointer; font-size:0.82rem; transition:all .2s; user-select:none;}
+  .chip:hover{border-color:var(--wine);}
+  .chip.active{background:var(--wine); color:var(--white); border-color:var(--wine);}
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px; margin:32px 0;}
+  .stat-card{background:var(--white); border:1px solid var(--grey); padding:20px; text-align:center; border-radius:2px;}
+  .stat-card .num{font-family:'Cormorant Garamond',Georgia,serif; font-size:2.4rem; color:var(--wine); line-height:1;}
+  .stat-card .lbl{font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-top:8px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:24px; margin:32px 0 64px;}
+  .card{background:var(--white); border:1px solid var(--grey); border-radius:2px; overflow:hidden;
+    display:flex; flex-direction:column; transition:box-shadow .2s;}
+  .card:hover{box-shadow:0 8px 28px rgba(72,29,46,0.10);}
+  .card-img{height:180px; background:var(--grey); position:relative; overflow:hidden;}
+  .card-img img{width:100%; height:100%; object-fit:cover; display:block;}
+  .card-img .flag{position:absolute; top:12px; left:12px; background:rgba(72,29,46,0.9);
+    color:var(--ivory); font-size:0.7rem; padding:4px 10px; letter-spacing:0.05em;
+    text-transform:uppercase; border-radius:2px;}
+  .card-img .photo-type{position:absolute; bottom:10px; right:10px; background:rgba(39,38,41,0.7);
+    color:var(--ivory); font-size:0.62rem; padding:3px 8px; border-radius:2px; letter-spacing:0.04em;}
+  .card-body{padding:20px; flex:1; display:flex; flex-direction:column;}
+  .card-body h3{font-size:1.35rem; color:var(--wine-dark); margin-bottom:4px; line-height:1.15;}
+  .card-body .loc{font-size:0.8rem; color:var(--muted); margin-bottom:14px;}
+  .tagrow{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;}
+  .tag{font-size:0.68rem; padding:3px 9px; border-radius:2px; letter-spacing:0.03em;
+    background:var(--ivory); color:var(--muted); border:1px solid var(--grey);}
+  .tag.ok{background:#eaf3ee; color:var(--ok); border-color:#c9e0d2;}
+  .tag.warn{background:#f7efe1; color:var(--warn); border-color:#e8d6b6;}
+  .tag.bad{background:#f7e8e8; color:var(--bad); border-color:#e6c4c4;}
+  .info-row{display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px dashed var(--grey); font-size:0.84rem;}
+  .info-row:last-child{border-bottom:none;}
+  .info-row .k{color:var(--muted);}
+  .info-row .v{font-weight:600; text-align:right; max-width:60%;}
+  .note{font-size:0.78rem; color:var(--muted); margin-top:12px; padding-top:12px; border-top:1px solid var(--grey); font-style:italic;}
+  .scenario-badge{display:inline-block; font-size:0.65rem; padding:2px 8px; border-radius:2px;
+    letter-spacing:0.05em; text-transform:uppercase; margin-bottom:8px;}
+  .scenario-badge.a{background:#eaf3ee; color:var(--ok);}
+  .scenario-badge.b{background:#f0e8ec; color:var(--wine);}
+  .scenario-badge.ab{background:#f7efe1; color:var(--warn);}
+  .empty{text-align:center; padding:64px 24px; color:var(--muted); grid-column:1/-1;}
+  footer{background:var(--wine-dark); color:#d9c7cf; text-align:center; padding:32px 24px; font-size:0.8rem;}
+  
+  @media(max-width:700px){
+    header { padding: 28px 16px 24px; }
+    header h1 { font-size: 1.7rem; }
+    header p { font-size: 0.8rem; }
+    .tabs { margin-top: 20px; gap: 6px; }
+    .tab { padding: 8px 14px; font-size: 0.75rem; }
+    
+    .filters { padding: 10px 0 12px; background: var(--white); }
+    .filter-label { display: none; }
+    .filter-row { 
+      display: flex;
+      flex-wrap: nowrap; 
+      overflow-x: auto; 
+      gap: 8px; 
+      margin-bottom: 8px; 
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
     }
-    *{box-sizing:border-box; margin:0; padding:0;}
-    body{
-      font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
-      background:var(--ivory); color:var(--charcoal); line-height:1.5;
-      -webkit-font-smoothing:antialiased;
-    }
-    h1,h2,h3{font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif; font-weight:600; letter-spacing:-0.01em;}
-
-    header{
-      background:var(--wine-dark); color:var(--ivory);
-      padding:48px 32px 40px; text-align:center;
-      border-bottom:1px solid rgba(245,242,237,0.12);
-    }
-    header h1{font-size:2.6rem; margin-bottom:8px;}
-    header p{color:#d9c7cf; font-size:0.95rem; letter-spacing:0.04em; text-transform:uppercase;}
-
-    .wrap{max-width:1200px; margin:0 auto; padding:0 24px;}
-
-    .tabs{display:flex; gap:8px; justify-content:center; margin:32px auto 0; flex-wrap:wrap;}
-    .tab{
-      background:transparent; border:1px solid rgba(245,242,237,0.4); color:var(--ivory);
-      padding:10px 22px; border-radius:2px; cursor:pointer; font-size:0.85rem;
-      letter-spacing:0.05em; text-transform:uppercase; transition:all .2s;
-    }
-    .tab.active, .tab:hover{background:var(--ivory); color:var(--wine-dark); border-color:var(--ivory);}
-
-    .filters{
-      background:var(--white); border-bottom:1px solid var(--grey); padding:20px 0;
-      box-shadow:0 2px 12px rgba(39,38,41,0.04);
-    }
-    .filters-grid{
-      display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));
-      gap:14px; align-items:end;
-    }
-    .filter-group{display:flex; flex-direction:column; gap:5px;}
-    .filter-group label{
-      font-size:0.72rem; font-weight:700; color:var(--muted);
-      text-transform:uppercase; letter-spacing:0.06em;
-    }
-    .filter-group select, .filter-group input{
-      padding:9px 10px; border:1px solid var(--grey); border-radius:2px;
-      background:var(--ivory); color:var(--charcoal); font-size:0.85rem;
-      font-family:inherit; transition:border-color .2s;
-    }
-    .filter-group select:focus, .filter-group input:focus{
-      border-color:var(--wine); outline:none; background:var(--white);
-    }
-
-    .summary-bar{
-      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
-      gap:12px; margin:28px 0 20px;
-    }
-    .summary-title{
-      font-family:'Cormorant Garamond',Georgia,serif;
-      font-size:1.65rem; color:var(--wine-dark);
-    }
-    .summary-badges{display:flex; flex-wrap:wrap; gap:8px;}
-    .pill{
-      font-size:0.75rem; font-weight:600; letter-spacing:0.03em;
-      padding:5px 12px; border-radius:2px; background:var(--white);
-      border:1px solid var(--grey); color:var(--charcoal);
-    }
-    .pill.wine{background:var(--wine); color:var(--ivory); border-color:var(--wine);}
-
-    .strategy-box{
-      background:var(--white); border:1px solid var(--grey);
-      border-left:4px solid var(--wine); padding:16px 20px;
-      margin-bottom:28px; font-size:0.88rem; color:var(--charcoal);
-      display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between;
-    }
-    .strategy-box strong{color:var(--wine-dark);}
-
-    .grid{
-      display:grid; grid-template-columns:repeat(auto-fill, minmax(350px, 1fr));
-      gap:24px; padding-bottom:56px;
-    }
-
-    .card{
-      background:var(--white); border:1px solid var(--grey);
-      border-radius:2px; overflow:hidden; display:flex; flex-direction:column;
-      transition:transform .2s ease, box-shadow .2s ease;
-    }
-    .card:hover{
-      transform:translateY(-3px);
-      box-shadow:0 12px 28px rgba(72,29,46,0.1);
-      border-color:#d4bec6;
-    }
-
-    .card-media{
-      height:170px; position:relative; overflow:hidden;
-      background:linear-gradient(135deg, var(--wine-dark), var(--wine));
-    }
-    .card-media img{
-      width:100%; height:100%; object-fit:cover; display:block;
-      filter:saturate(0.88) contrast(1.04);
-      transition:transform .4s ease;
-    }
-    .card:hover .card-media img{transform:scale(1.04);}
-    .card-media::after{
-      content:""; position:absolute; inset:0;
-      background:linear-gradient(to top, rgba(72,29,46,0.82) 0%, rgba(72,29,46,0.15) 55%, rgba(72,29,46,0.25) 100%);
-    }
-    .media-top{
-      position:absolute; top:12px; left:12px; right:12px; z-index:2;
-      display:flex; justify-content:space-between; align-items:flex-start; gap:8px;
-    }
-    .badge{
-      font-size:0.68rem; font-weight:700; letter-spacing:0.06em;
-      text-transform:uppercase; padding:4px 9px; border-radius:2px;
-      backdrop-filter:blur(4px);
-    }
-    .badge.group-a{background:rgba(61,122,90,0.92); color:#fff;}
-    .badge.group-b{background:rgba(166,124,61,0.92); color:#fff;}
-    .badge.target{background:rgba(112,44,69,0.92); color:var(--ivory); border:1px solid rgba(245,242,237,0.35);}
-
-    .media-bottom{
-      position:absolute; bottom:12px; left:16px; right:16px; z-index:2;
-    }
-    .media-country{
-      font-size:0.72rem; color:#e6d3da; text-transform:uppercase;
-      letter-spacing:0.08em; margin-bottom:2px;
-    }
-    .media-title{
-      font-family:'Cormorant Garamond',Georgia,serif;
-      font-size:1.55rem; font-weight:600; color:var(--ivory); line-height:1.15;
-    }
-
-    .card-body{
-      padding:16px 18px 18px; display:flex; flex-direction:column; gap:10px; flex:1;
-    }
-
-    .tags-row{display:flex; flex-wrap:wrap; gap:6px;}
-    .tag{
-      font-size:0.68rem; font-weight:600; padding:3px 8px;
-      border-radius:2px; background:var(--ivory); color:var(--muted);
-      border:1px solid var(--grey); text-transform:uppercase; letter-spacing:0.04em;
-    }
-    .tag.ib{background:#f3e8ec; color:var(--wine); border-color:#e3cbd3;}
-    .tag.sat{background:#eef3f0; color:var(--ok); border-color:#d1e0d8;}
-    .tag.need{background:#f9f3e8; color:var(--warn); border-color:#e6d7bd;}
-
-    .rows{display:flex; flex-direction:column;}
-    .row{
-      display:flex; justify-content:space-between; gap:10px;
-      padding:6px 0; border-bottom:1px solid var(--grey); font-size:0.82rem;
-    }
-    .row:last-child{border-bottom:none;}
-    .row .k{color:var(--muted); flex-shrink:0;}
-    .row .v{text-align:right; font-weight:500; color:var(--charcoal);}
-
-    .nuance{
-      margin-top:auto; padding:10px 12px; background:var(--ivory);
-      border-left:3px solid var(--wine); font-size:0.81rem; color:#3b393d;
-    }
-    .nuance strong{color:var(--wine-dark);}
-
-    .empty{
-      grid-column:1/-1; text-align:center; padding:48px 20px;
-      background:var(--white); border:1px solid var(--grey); color:var(--muted);
-    }
-
-    footer{
-      background:var(--wine-dark); color:#d9c7cf; text-align:center;
-      padding:24px 16px; font-size:0.8rem; letter-spacing:0.03em;
-    }
-
-    @media (max-width:640px){
-      header{padding:34px 16px 28px;}
-      header h1{font-size:2rem;}
-      .grid{grid-template-columns:1fr;}
-      .wrap{padding:0 14px;}
-    }
-  </style>
+    .filter-row::-webkit-scrollbar { display: none; }
+    .chip { flex: 0 0 auto; font-size: 0.75rem; padding: 5px 12px; }
+    
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0; }
+    .stat-card { padding: 14px 8px; }
+    .stat-card .num { font-size: 1.8rem; }
+    .stat-card .lbl { font-size: 0.62rem; }
+    .grid { grid-template-columns: 1fr; gap: 16px; margin: 20px 0 48px; }
+  }
+</style>
 </head>
 <body>
 
-  <header>
+<header>
+  <div class="wrap">
     <h1>Университеты: Экономика · Финансы · Бизнес</h1>
-    <p>Цель: Investment Banking · Goldman Sachs / JP Morgan · Бюджет €15k</p>
-    <div class="wrap">
-      <div class="tabs" id="tabs">
-        <button class="tab active" data-tab="all">Все</button>
-        <button class="tab" data-tab="usa-a">США · Группа A (Need-blind)</button>
-        <button class="tab" data-tab="usa-b">США · Группа B (Target IB)</button>
-        <button class="tab" data-tab="usa-all">США · Все</button>
-        <button class="tab" data-tab="europe">Европа · IB / Бюджет</button>
+    <p>Стратегия поступления · Россия / Португалия (IB)</p>
+    <div class="tabs">
+      <button class="tab active" data-scenario="all">Все</button>
+      <button class="tab" data-scenario="A">Сценарий A — Россия</button>
+      <button class="tab" data-scenario="B">Сценарий B — Португалия (IB)</button>
+    </div>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="wrap">
+    <div class="filter-row">
+      <span class="filter-label">Регион</span>
+      <button class="chip active" data-filter="region" data-value="all">Все</button>
+      <button class="chip" data-filter="region" data-value="Европа">Европа</button>
+      <button class="chip" data-filter="region" data-value="UK">UK</button>
+      <button class="chip" data-filter="region" data-value="США">США</button>
+      <button class="chip" data-filter="region" data-value="Азия">Азия</button>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Бюджет</span>
+      <button class="chip active" data-filter="budget" data-value="all">Все</button>
+      <button class="chip" data-filter="budget" data-value="low">до €15k</button>
+      <button class="chip" data-filter="budget" data-value="mid">€15k–€30k</button>
+      <button class="chip" data-filter="budget" data-value="high">выше / стипендия</button>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Экзамен</span>
+      <button class="chip active" data-filter="exam" data-value="all">Все</button>
+      <button class="chip" data-filter="exam" data-value="SAT">SAT</button>
+      <button class="chip" data-filter="exam" data-value="IELTS/TOEFL">IELTS/TOEFL</button>
+      <button class="chip" data-filter="exam" data-value="IB">IB</button>
+      <button class="chip" data-filter="exam" data-value="ЕГЭ">ЕГЭ</button>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Путь</span>
+      <button class="chip active" data-filter="path" data-value="all">Все</button>
+      <button class="chip" data-filter="path" data-value="direct">Прямой / SAT</button>
+      <button class="chip" data-filter="path" data-value="foundation">Foundation</button>
+      <button class="chip" data-filter="path" data-value="year">Год вуза</button>
+      <button class="chip" data-filter="path" data-value="ib">IB</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats" id="stats"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    Фото кампусов: Wikimedia Commons (реальные здания, а не сток). Данные — ориентиры для планирования, не гарантия поступления.
+  </div>
+</footer>
+
+<script>
+function wiki(file, w){
+  return "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(file) + "?width=" + (w||800);
+}
+
+const universities = [
+  {name:"Bocconi University", country:"Италия", city:"Милан", region:"Европа",
+   scenarios:["A","B"], path:"year", budget:"mid", cost:"€17 000 / год",
+   exams:["IELTS/TOEFL","SAT"], programs:"Economics, Finance, International Economics",
+   career:"№1 target для JP Morgan EMEA; 177 в Goldman London",
+   details:[["Путь (РФ)","11 классов → 1 год вуза"],["Путь (IB)","IB DP принимается"],["Стипендии","20–80% (need-based)"],["Сложность","Высокая"]],
+   note:"Российский 11-летний аттестат не проходит: нужно 12 лет.",
+   img:{src:wiki("Bocconi-velodromo.jpg")}, flag:"🇮🇹"},
+
+  {name:"Aalto University", country:"Финляндия", city:"Эспоо / Хельсинки", region:"Европа",
+   scenarios:["A","B"], path:"direct", budget:"low", cost:"€12 000 / год",
+   exams:["SAT","IELTS/TOEFL"], programs:"Economics, Finance, Business",
+   career:"Target для JP Morgan EMEA",
+   details:[["Путь (РФ)","Аттестат + SAT (1350, матем. 700)"],["Путь (IB)","IB принимается"],["Стипендии","0–100%"],["Сложность","Средняя"]],
+   note:"Реальный путь с российским аттестатом через SAT.",
+   img:{src:wiki("Otaniemi campus library.jpg")}, flag:"🇫🇮"},
+
+  {name:"Stockholm School of Economics", country:"Швеция", city:"Стокгольм", region:"Европа",
+   scenarios:["A","B"], path:"direct", budget:"mid", cost:"уточняется для non-EU",
+   exams:["SAT","IELTS/TOEFL"], programs:"Business & Economics",
+   career:"Semi-target; 26 в Goldman London",
+   details:[["Путь (РФ)","Аттестат + SAT ≥1300"],["Путь (IB)","IB принимается"],["Стипендии","Доступны"],["Сложность","Средняя"]],
+   note:"Российский диплом в списке стран есть.",
+   img:{src:wiki("Handelshögskolan (Sveavägen 65).jpg")}, flag:"🇸🇪"},
+
+  {name:"Erasmus University Rotterdam", country:"Нидерланды", city:"Роттердам", region:"Европа",
+   scenarios:["A","B"], path:"direct", budget:"low", cost:"€13 500 / год",
+   exams:["IELTS/TOEFL"], programs:"Economics and Business Economics",
+   career:"Semi-target; 11 в Goldman London",
+   details:[["Путь (РФ)","Аттестат + экзамен по математике"],["Путь (IB)","IB принимается"],["Стипендии","Ограниченные"],["Сложность","Средняя"]],
+   note:"Российский аттестат принимается + мат. экзамен.",
+   img:{src:wiki("Erasmus Campus (47640186).jpeg")}, flag:"🇳🇱"},
+
+  {name:"Maastricht University", country:"Нидерланды", city:"Маастрихт", region:"Европа",
+   scenarios:["A","B"], path:"direct", budget:"low", cost:"€13 000 / год",
+   exams:["IELTS/TOEFL"], programs:"Economics and Business Economics",
+   career:"Европейская бизнес-среда",
+   details:[["Путь (РФ)","Аттестат + эссе"],["Путь (IB)","IB принимается"],["Стипендии","Ограниченные"],["Сложность","Средняя"]],
+   note:"Индивидуальная оценка заявки.",
+   img:{src:wiki("UniMaas2019.jpg")}, flag:"🇳🇱"},
+
+  {name:"University of Groningen", country:"Нидерланды", city:"Гронинген", region:"Европа",
+   scenarios:["A","B"], path:"direct", budget:"low", cost:"€14 000–14 400 / год",
+   exams:["IELTS/TOEFL"], programs:"Economics and Business Economics",
+   career:"Сильная академическая база",
+   details:[["Путь (РФ)","Требует проверки (VWO)"],["Путь (IB)","IB принимается"],["Стипендии","Ограниченные"],["Сложность","Средняя"]],
+   note:"Эквивалентность аттестата требует проверки.",
+   img:{src:wiki("Groningen Universität 1.jpg")}, flag:"🇳🇱"},
+
+  {name:"Tilburg University", country:"Нидерланды", city:"Тилбург", region:"Европа",
+   scenarios:["A"], path:"direct", budget:"low", cost:"€13 400 / год",
+   exams:["IELTS/TOEFL"], programs:"Economics",
+   career:"Количественные дисциплины",
+   details:[["Путь (РФ)","Аттестат ≠ VWO — не подходит"],["Путь (IB)","IB принимается"],["Стипендии","Ограниченные"],["Сложность","Высокая"]],
+   note:"Не подходит для прямого поступления с аттестатом РФ.",
+   img:{src:wiki("Tilburg University campus.jpg")}, flag:"🇳🇱"},
+
+  {name:"WU Vienna", country:"Австрия", city:"Вена", region:"Европа",
+   scenarios:["A","B"], path:"direct", budget:"low", cost:"€1 500 / год",
+   exams:["IELTS/TOEFL"], programs:"Business and Economics",
+   career:"Сильный бизнес-профиль",
+   details:[["Путь (РФ)","Немецкий A2 + отбор"],["Путь (IB)","IB принимается"],["Стипендии","Отдельные"],["Сложность","Средняя"]],
+   note:"Требуется немецкий A2.",
+   img:{src:wiki("WU Wien, Campus 8.JPG")}, flag:"🇦🇹"},
+
+  {name:"HKUST", country:"Гонконг", city:"Гонконг", region:"Азия",
+   scenarios:["A","B"], path:"direct", budget:"mid", cost:"уточняется",
+   exams:["ЕГЭ","IELTS/TOEFL"], programs:"Economics, Economics and Finance",
+   career:"Азиатский финансовый рынок",
+   details:[["Путь (РФ)","Аттестат + ЕГЭ (4.5+)"],["Путь (IB)","IB принимается"],["Стипендии","Есть"],["Сложность","Средняя"]],
+   note:"Единственный чистый прямой путь с аттестатом РФ.",
+   img:{src:wiki("HKUST campus view looking from above.jpg")}, flag:"🇭🇰"},
+
+  {name:"University of St. Gallen", country:"Швейцария", city:"Санкт-Галлен", region:"Европа",
+   scenarios:["A","B"], path:"year", budget:"mid", cost:"CHF 6 687 / год",
+   exams:["IELTS/TOEFL","SAT"], programs:"Economics, Business Administration",
+   career:"№1 target для JP Morgan EMEA; 44 в Goldman London",
+   details:[["Путь (РФ)","2 года вуза + отбор"],["Путь (IB)","IB принимается"],["Стипендии","Есть"],["Сложность","Высокая"]],
+   note:"Для аттестата РФ нужны 2 года университета.",
+   img:{src:wiki("Campus Luftbild.jpg")}, flag:"🇨🇭"},
+
+  {name:"University of Warwick", country:"UK", city:"Ковентри", region:"UK",
+   scenarios:["A","B"], path:"foundation", budget:"high", cost:"Foundation £27 150 + бакалавриат",
+   exams:["IELTS/TOEFL"], programs:"Economics, Management",
+   career:"Target для JP Morgan London",
+   details:[["Путь (РФ)","Только через Foundation"],["Путь (IB)","IB принимается"],["Стипендии","Полных почти нет"],["Сложность","Высокая"]],
+   note:"Бюджет не проходит без полной стипендии.",
+   img:{src:wiki("University House - University of Warwick 12m08.JPG")}, flag:"🇬🇧"},
+
+  {name:"University of Manchester", country:"UK", city:"Манчестер", region:"UK",
+   scenarios:["A","B"], path:"foundation", budget:"high", cost:"Foundation + £27 800–36 200 / год",
+   exams:["IELTS/TOEFL"], programs:"Economics, Management",
+   career:"Semi-target для IB",
+   details:[["Путь (РФ)","Только через Foundation"],["Путь (IB)","IB принимается"],["Стипендии","Полных почти нет"],["Сложность","Высокая"]],
+   note:"Бюджет не проходит без полной стипендии.",
+   img:{src:wiki("UniversityofManchesterSkyline.jpg")}, flag:"🇬🇧"},
+
+  {name:"Harvard University", country:"США", city:"Кембридж, Массачусетс", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"Need-based aid (до 100%)",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Economics",
+   career:"Топ для финансов и инвестиций",
+   details:[["Путь (IB)","IB DP + SAT + эссе"],["Стипендии","100% подтверждённой потребности"],["Сложность","Экстремально высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-blind для иностранцев.",
+   img:{src:wiki("Harvard Yard, Dudesleeper (1).jpg")}, flag:"🇺🇸"},
+
+  {name:"MIT", country:"США", city:"Кембридж, Массачусетс", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"Need-based aid (до 100%)",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Economics",
+   career:"Количественная экономика, финансы",
+   details:[["Путь (IB)","IB DP + SAT"],["Стипендии","100% подтверждённой потребности"],["Сложность","Экстремально высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-blind для иностранцев.",
+   img:{src:wiki("MIT entrance.jpg")}, flag:"🇺🇸"},
+
+  {name:"Stanford University", country:"США", city:"Стэнфорд, Калифорния", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"Need-based aid (need-aware)",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Economics, Management Science & Engineering",
+   career:"Предпринимательство, финансы",
+   details:[["Путь (IB)","IB DP + SAT"],["Стипендии","Need-based, need-aware"],["Сложность","Экстремально высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-aware для иностранцев.",
+   img:{src:wiki("Stanford University campus in 2016.jpg")}, flag:"🇺🇸"},
+
+  {name:"Yale University", country:"США", city:"Нью-Хейвен, Коннектикут", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"Need-based aid (до 100%)",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Economics, Ethics, Politics & Economics",
+   career:"Один из главных фидеров в IB (Goldman, Centerview)",
+   details:[["Путь (IB)","IB DP 40+ + SAT 1500+"],["Стипендии","100% потребности (семьи <$200k часто бесплатно)"],["Сложность","Экстремально высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-blind для иностранцев; SAT/ACT обязателен.",
+   img:{src:wiki("Yale University Harkness Tower.jpg")}, flag:"🇺🇸"},
+
+  {name:"Princeton University", country:"США", city:"Принстон, Нью-Джерси", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"Need-based aid (до 100%, без займов)",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Economics, Finance Certificate",
+   career:"Топовая экономика; сильный рекрутинг в IB и quant",
+   details:[["Путь (IB)","IB DP 42+ + SAT 1500+"],["Стипендии","100% подтверждённой потребности без займов"],["Сложность","Экстремально высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-blind для иностранцев; один из сильнейших нетворков на Уолл-стрит.",
+   img:{src:wiki("Princeton University Nassau Hall.jpg")}, flag:"🇺🇸"},
+
+  {name:"Amherst College", country:"США", city:"Амхерст, Массачусетс", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"Need-based aid (до 100%)",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Economics, Mathematics",
+   career:"Непропорционально большое представительство в IB",
+   details:[["Путь (IB)","IB DP + SAT 1450–1500+"],["Стипендии","100% подтверждённой потребности"],["Сложность","Очень высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-blind для иностранцев; либерал-артс колледж №1 по доле выпускников в финансах.",
+   img:{src:wiki("Amherst College Johnson Chapel.jpg")}, flag:"🇺🇸"},
+
+  {name:"Dartmouth College", country:"США", city:"Гановер, Нью-Гэмпшир", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"Need-based aid (средняя $67 791)",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Economics, Quantitative Social Science",
+   career:"Ivy League; Tuck School; топовая доля в Goldman/JP Morgan",
+   details:[["Путь (IB)","IB DP + SAT 1480+"],["Стипендии","100% подтверждённой потребности"],["Сложность","Очень высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-blind для иностранцев; огромная поддержка выпускников в банкинге.",
+   img:{src:wiki("Dartmouth Hall.jpg")}, flag:"🇺🇸"},
+
+  {name:"Brown University", country:"США", city:"Провиденс, Род-Айленд", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"Need-based aid (до 100%)",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Economics, Applied Math-Economics",
+   career:"Сильная экономика; открытый curriculum; IB",
+   details:[["Путь (IB)","IB DP + SAT 1470+"],["Стипендии","100% подтверждённой потребности"],["Сложность","Очень высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-blind для иностранцев (с Class of 2029); гибкий учебный план.",
+   img:{src:wiki("University Hall, Brown University.jpg")}, flag:"🇺🇸"},
+
+  {name:"University of Notre Dame", country:"США", city:"Нотр-Дам, Индиана", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"$67 607 tuition+fees (до помощи)",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Mendoza Business School, Finance, Economics",
+   career:"Mendoza топ-20 США; мощная alumni-сеть в IB",
+   details:[["Путь (IB)","IB DP + SAT 1450+"],["Стипендии","100% потребности без займов"],["Сложность","Очень высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-blind для иностранцев; один из лучших бизнес-бакалавриатов США.",
+   img:{src:wiki("University of Notre Dame Main Building.jpg")}, flag:"🇺🇸"},
+
+  {name:"Bowdoin College", country:"США", city:"Брансуик, Мэн", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"Need-based aid (до 100%)",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Economics, Government",
+   career:"Сильная экономика; финансы и консалтинг",
+   details:[["Путь (IB)","IB DP + SAT 1450+"],["Стипендии","100% подтверждённой потребности"],["Сложность","Очень высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-blind для иностранцев; престижный либерал-артс колледж с щедрой помощью.",
+   img:{src:wiki("Massachusetts Hall, Bowdoin College.jpg")}, flag:"🇺🇸"},
+
+  {name:"Washington and Lee University", country:"США", city:"Лексингтон, Вирджиния", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"Need-based aid (до 100%)",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Economics, Business Administration (Finance)",
+   career:"Сильные финансы и accounting; IB / PE",
+   details:[["Путь (IB)","IB DP + SAT 1420+"],["Стипендии","100% подтверждённой потребности"],["Сложность","Высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-blind для иностранцев; сочетание либерал-артс и финансовой школы.",
+   img:{src:wiki("Lee Chapel.jpg")}, flag:"🇺🇸"},
+
+  {name:"UPenn (Wharton)", country:"США", city:"Филадельфия, Пенсильвания", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"$73 978 / год до помощи",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Finance, Economics, Huntsman",
+   career:"Главная target-школа для IB (Goldman, JP Morgan, Evercore)",
+   details:[["Путь (IB)","IB DP 40+ + SAT 1500+"],["Стипендии","Need-aware; 100% потребности без займов"],["Сложность","Экстремально высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-aware для иностранцев; Quaker Commitment покрывает tuition при доходе до $200k.",
+   img:{src:wiki("Jon M. Huntsman Hall.jpg")}, flag:"🇺🇸"},
+
+  {name:"Columbia University", country:"США", city:"Нью-Йорк", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"$90k+ / год до помощи",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Economics, Financial Economics",
+   career:"Ivy League в Нью-Йорке; физическая близость к Уолл-стрит",
+   details:[["Путь (IB)","IB DP + SAT 1500+"],["Стипендии","Need-aware; только need-based (без merit)"],["Сложность","Экстремально высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-aware для иностранцев; запрос помощи снижает шансы, но карьерный лифт максимальный.",
+   img:{src:wiki("Low Memorial Library Columbia University.jpg")}, flag:"🇺🇸"},
+
+  {name:"University of Chicago", country:"США", city:"Чикаго, Иллинойс", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"$90k+ / год до помощи",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Economics, Business Economics",
+   career:"Одна из сильнейших экономических школ мира; Chicago Booth",
+   details:[["Путь (IB)","IB DP + SAT 1500+"],["Стипендии","Need-aware; помощь есть"],["Сложность","Экстремально высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-aware; запрос помощи влияет на приём. Академически жёстче Wharton.",
+   img:{src:wiki("Harper Library, University of Chicago.jpg")}, flag:"🇺🇸"},
+
+  {name:"Vanderbilt University", country:"США", city:"Нашвилл, Теннесси", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"$90k+ / год до помощи",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Economics, Finance",
+   career:"Сильная экономика; банкинг в Нью-Йорке и на Юге США",
+   details:[["Путь (IB)","IB DP + SAT 1480+"],["Стипендии","Need-aware; need + merit для иностранцев"],["Сложность","Очень высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-aware, но активная помощь: в Fall 2026 89 иностранцев получили need/merit aid.",
+   img:{src:wiki("Kirkland Hall, Vanderbilt University.jpg")}, flag:"🇺🇸"},
+
+  {name:"WashU in St. Louis", country:"США", city:"Сент-Луис, Миссури", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"$90k+ / год до помощи",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Olin Business School, Finance, Economics",
+   career:"Olin Business School; финансы топ-15 США",
+   details:[["Путь (IB)","IB DP + SAT 1480+"],["Стипендии","Need-aware; 100% подтверждённой потребности"],["Сложность","Очень высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-aware для иностранцев; покрывает полную потребность после поступления.",
+   img:{src:wiki("Brookings Hall, Washington University in St. Louis.jpg")}, flag:"🇺🇸"},
+
+  {name:"University of Richmond", country:"США", city:"Ричмонд, Вирджиния", region:"США",
+   scenarios:["B"], path:"ib", budget:"high", cost:"$70 725 tuition + расходы",
+   exams:["IB","SAT","IELTS/TOEFL"], programs:"Robins School; Economics, Finance, Accounting",
+   career:"Сильные финансы и accounting; выход на Нью-Йорк",
+   details:[["Путь (IB)","IB DP + SAT 1400+"],["Стипендии","Need-aware; средняя награда $69 900 (need+merit)"],["Сложность","Высокая"],["Для РФ","С аттестатом — закрыто"]],
+   note:"Need-aware; одна из самых щедрых школ США для иностранцев.",
+   img:{src:wiki("Boatwright Memorial Library, University of Richmond.jpg")}, flag:"🇺🇸"},
+
+  {name:"University of Oxford", country:"UK", city:"Оксфорд", region:"UK",
+   scenarios:["B"], path:"ib", budget:"high", cost:"£35–60k / год",
+   exams:["IB","IELTS/TOEFL"], programs:"Economics and Management",
+   career:"Target для JP Morgan, Goldman",
+   details:[["Путь (IB)","IB 39+, 766 HL"],["Стипендии","Ограничены"],["Сложность","Экстремально высокая"],["Для РФ","Аттестат не принимается"]],
+   note:"С аттестатом РФ напрямую не поступить.",
+   img:{src:wiki("1 oxford aerial panorama 2016.jpg")}, flag:"🇬🇧"},
+
+  {name:"University of Cambridge", country:"UK", city:"Кембридж", region:"UK",
+   scenarios:["B"], path:"ib", budget:"high", cost:"£27–40k / год",
+   exams:["IB","IELTS/TOEFL"], programs:"Economics",
+   career:"Target для JP Morgan, Goldman",
+   details:[["Путь (IB)","IB 41–42, 776 HL"],["Стипендии","Ограничены"],["Сложность","Экстремально высокая"],["Для РФ","Аттестат не принимается"]],
+   note:"С аттестатом РФ напрямую не поступить.",
+   img:{src:wiki("Cambridge University, St. John's College from Kitchen Bridge with the Bridge of Sighs to the right.jpg")}, flag:"🇬🇧"},
+
+  {name:"London School of Economics (LSE)", country:"UK", city:"Лондон", region:"UK",
+   scenarios:["B"], path:"ib", budget:"high", cost:"£41 900 / год",
+   exams:["IB","IELTS/TOEFL"], programs:"Economics, Finance, Accounting",
+   career:"Target для JP Morgan; 15% аналитиков JP Morgan London",
+   details:[["Путь (IB)","IB принимается"],["Стипендии","Khodorkovsky Scholarship для РФ"],["Сложность","Очень высокая"],["Для РФ","Через IB/A-Level"]],
+   note:"Есть стипендия для россиян.",
+   img:{src:wiki("Cdf on campus.jpg")}, flag:"🇬🇧"},
+
+  {name:"Imperial College London", country:"UK", city:"Лондон", region:"UK",
+   scenarios:["B"], path:"ib", budget:"high", cost:"£44 800 / год",
+   exams:["IB","IELTS/TOEFL"], programs:"Economics, Finance and Data Science",
+   career:"Target для JP Morgan; 11% аналитиков JP Morgan London",
+   details:[["Путь (IB)","IB 39+, 7 Math HL"],["Стипендии","До £15 000 / год"],["Сложность","Очень высокая"],["Для РФ","Через IB/A-Level"]],
+   note:"Сильная количественная подготовка.",
+   img:{src:wiki("Imperial College London MMB 02.jpg")}, flag:"🇬🇧"},
+
+  {name:"University College London (UCL)", country:"UK", city:"Лондон", region:"UK",
+   scenarios:["B"], path:"ib", budget:"high", cost:"£30–40k / год",
+   exams:["IB","IELTS/TOEFL"], programs:"Economics",
+   career:"Target для финансового сектора Лондона",
+   details:[["Путь (IB)","IB принимается"],["Стипендии","Ограничены"],["Сложность","Очень высокая"],["Для РФ","Через IB/A-Level"]],
+   note:"С аттестатом РФ напрямую не поступить.",
+   img:{src:wiki("UCL Portico Building.jpg")}, flag:"🇬🇧"},
+
+  {name:"HEC Paris", country:"Франция", city:"Жуи-ан-Жоза", region:"Европа",
+   scenarios:["B"], path:"ib", budget:"high", cost:"€23 000–26 500 / год",
+   exams:["IB","IELTS/TOEFL","SAT"], programs:"Business, Management, Finance",
+   career:"№1 target для JP Morgan EMEA; 74 в Goldman London",
+   details:[["Путь (IB)","IB принимается"],["Стипендии","По нуждаемости"],["Сложность","Очень высокая"],["Для РФ","Через IB"]],
+   note:"Совместная программа HEC–Bocconi.",
+   img:{src:wiki("HEC Paris entrée.JPG")}, flag:"🇫🇷"},
+
+  {name:"ESSEC Business School", country:"Франция", city:"Сержи / Париж", region:"Европа",
+   scenarios:["B"], path:"ib", budget:"high", cost:"уточняется",
+   exams:["IB","IELTS/TOEFL"], programs:"Business, Finance",
+   career:"47 в Goldman London",
+   details:[["Путь (IB)","IB принимается"],["Стипендии","Есть"],["Сложность","Высокая"],["Для РФ","Через IB"]],
+   note:"Target-школа для IB.",
+   img:{src:wiki("Campus de l essec.JPG")}, flag:"🇫🇷"},
+
+  {name:"ESCP Business School", country:"Франция", city:"Париж", region:"Европа",
+   scenarios:["B"], path:"ib", budget:"high", cost:"€26 800 / год",
+   exams:["IB","IELTS/TOEFL"], programs:"Management, Corporate Finance & IB",
+   career:"40 в Goldman London",
+   details:[["Путь (IB)","IB принимается"],["Стипендии","Есть"],["Сложность","Высокая"],["Для РФ","Через IB"]],
+   note:"Есть направление Corporate Finance & IB.",
+   img:{src:wiki("Heubnerweg(8).JPG")}, flag:"🇫🇷"},
+
+  {name:"WHU – Otto Beisheim School of Management", country:"Германия", city:"Валлендар", region:"Европа",
+   scenarios:["B"], path:"ib", budget:"mid", cost:"уточняется",
+   exams:["IB","IELTS/TOEFL","SAT"], programs:"Business, Finance",
+   career:"Target-школа в Германии",
+   details:[["Путь (IB)","IB принимается"],["Стипендии","Есть"],["Сложность","Высокая"],["Для РФ","Через IB"]],
+   note:"Сильная немецкая бизнес-школа.",
+   img:{src:wiki("Vallendar Marienburg 86.JPG")}, flag:"🇩🇪"},
+
+  {name:"University of Mannheim", country:"Германия", city:"Мангейм", region:"Европа",
+   scenarios:["B"], path:"ib", budget:"low", cost:"€1 500 / год + сбор",
+   exams:["IB","IELTS/TOEFL"], programs:"Economics",
+   career:"Target для Goldman Frankfurt",
+   details:[["Путь (IB)","IB принимается"],["Стипендии","Есть"],["Сложность","Высокая"],["Для РФ","Через IB"]],
+   note:"Доступная стоимость при сильной репутации.",
+   img:{src:wiki("Haupteingang Uni Mannheim.jpg")}, flag:"🇩🇪"},
+
+  {name:"Comillas ICADE", country:"Испания", city:"Мадрид", region:"Европа",
+   scenarios:["B"], path:"ib", budget:"mid", cost:"уточняется",
+   exams:["IB","IELTS/TOEFL"], programs:"Business, Economics",
+   career:"Target для JP Morgan EMEA",
+   details:[["Путь (IB)","IB принимается"],["Стипендии","Есть"],["Сложность","Высокая"],["Для РФ","Через IB"]],
+   note:"Target-школа в Испании.",
+   img:{src:wiki("ICADE2021.jpg")}, flag:"🇪🇸"}
+];
+
+const state = { scenario:"all", region:"all", budget:"all", exam:"all", path:"all" };
+
+function matches(u){
+  if(state.scenario !== "all" && !u.scenarios.includes(state.scenario)) return false;
+  if(state.region !== "all" && u.region !== state.region) return false;
+  if(state.budget !== "all" && u.budget !== state.budget) return false;
+  if(state.exam !== "all" && !u.exams.includes(state.exam)) return false;
+  if(state.path !== "all" && u.path !== state.path) return false;
+  return true;
+}
+function scenarioBadge(u){
+  if(u.scenarios.length === 2) return '<span class="scenario-badge ab">A + B</span>';
+  if(u.scenarios.includes("A")) return '<span class="scenario-badge a">Сценарий A</span>';
+  return '<span class="scenario-badge b">Сценарий B (IB)</span>';
+}
+function budgetTag(b){
+  if(b === "low") return '<span class="tag ok">до €15k</span>';
+  if(b === "mid") return '<span class="tag warn">€15k–€30k</span>';
+  return '<span class="tag bad">выше / стипендия</span>';
+}
+function pathTag(p){
+  const map = {direct:'<span class="tag ok">Прямой / SAT</span>', foundation:'<span class="tag bad">Foundation</span>', year:'<span class="tag warn">Год вуза</span>', ib:'<span class="tag warn">IB</span>'};
+  return map[p] || '';
+}
+
+function render(){
+  const grid = document.getElementById("grid");
+  const list = universities.filter(matches);
+  if(!list.length){ grid.innerHTML = '<div class="empty">Нет университетов под выбранные фильтры.</div>'; return; }
+  grid.innerHTML = list.map(u => {
+    const seed = u.name.replace(/[^a-zA-Z]/g,"").slice(0,12) || "uni";
+    return `
+    <article class="card">
+      <div class="card-img">
+        <img src="${u.img.src}" alt="${u.name}" loading="lazy"
+             onerror="this.onerror=null; this.src='https://picsum.photos/seed/${seed}/800/500';">
+        <span class="flag">${u.flag} ${u.country}</span>
+        <span class="photo-type">📷 кампус</span>
       </div>
-    </div>
-  </header>
-
-  <section class="filters">
-    <div class="wrap">
-      <div class="filters-grid">
-        <div class="filter-group">
-          <label>Поиск</label>
-          <input type="text" id="f-search" placeholder="Название или город...">
-        </div>
-        <div class="filter-group">
-          <label>Регион</label>
-          <select id="f-region">
-            <option value="all">Все</option>
-            <option value="США">США</option>
-            <option value="Португалия">Португалия</option>
-            <option value="Европа">Европа</option>
-          </select>
-        </div>
-        <div class="filter-group">
-          <label>Группа / помощь</label>
-          <select id="f-group">
-            <option value="all">Все</option>
-            <option value="A">A · Need-blind</option>
-            <option value="B">B · Need-aware / Target</option>
-            <option value="EU">Европа</option>
-          </select>
-        </div>
-        <div class="filter-group">
-          <label>Экзамен</label>
-          <select id="f-exam">
-            <option value="all">Все</option>
-            <option value="IB">IB Diploma</option>
-            <option value="SAT">SAT / ACT</option>
-          </select>
-        </div>
-        <div class="filter-group">
-          <label>Сортировка</label>
-          <select id="f-sort">
-            <option value="rank">По силе / приоритету</option>
-            <option value="name">По алфавиту</option>
-            <option value="cost">По стоимости</option>
-          </select>
-        </div>
+      <div class="card-body">
+        ${scenarioBadge(u)}
+        <h3>${u.name}</h3>
+        <div class="loc">${u.city} · ${u.country}</div>
+        <div class="tagrow">${pathTag(u.path)} ${budgetTag(u.budget)} ${u.exams.map(e => `<span class="tag">${e}</span>`).join("")}</div>
+        <div class="info-row"><span class="k">Программы</span><span class="v">${u.programs}</span></div>
+        <div class="info-row"><span class="k">Стоимость</span><span class="v">${u.cost}</span></div>
+        <div class="info-row"><span class="k">Карьера</span><span class="v">${u.career}</span></div>
+        ${u.details.map(d => `<div class="info-row"><span class="k">${d[0]}</span><span class="v">${d[1]}</span></div>`).join("")}
+        <div class="note">${u.note}</div>
       </div>
-    </div>
-  </section>
+    </article>`;
+  }).join("");
+}
 
-  <main class="wrap">
-    <div class="summary-bar">
-      <div class="summary-title" id="summary-title">База университетов</div>
-      <div class="summary-badges" id="summary-badges"></div>
-    </div>
+function renderStats(){
+  const stats = [
+    {n:universities.length, l:"Университетов"},
+    {n:universities.filter(u=>u.scenarios.includes("A")).length, l:"Сценарий A (РФ)"},
+    {n:universities.filter(u=>u.scenarios.includes("B")).length, l:"Сценарий B (IB)"},
+    {n:universities.filter(u=>u.budget==="low").length, l:"до €15k"},
+    {n:universities.filter(u=>u.exams.includes("SAT")).length, l:"нужен SAT"},
+    {n:universities.filter(u=>u.exams.includes("IB")).length, l:"нужен IB"}
+  ];
+  document.getElementById("stats").innerHTML = stats.map(s => `<div class="stat-card"><div class="num">${s.n}</div><div class="lbl">${s.l}</div></div>`).join("");
+}
 
-    <div class="strategy-box">
-      <div><strong>IB Diploma:</strong> только 2 последних года школы (11–12 класс) в аккредитованной школе IB.</div>
-      <div><strong>SAT / ACT:</strong> отдельный тест, не входит в IB. Цель: 1500+ для MIT / Wharton / Columbia / Princeton / Harvard / Yale.</div>
-      <div><strong>Бюджет €15k:</strong> в США реально закрывается через Group A (need-blind, 100% потребности) и сильные need-aware из Group B.</div>
-    </div>
-
-    <div class="grid" id="grid"></div>
-  </main>
-
-  <footer>
-    <p>Интерактивный гид по поступлению · Экономика · Финансы · Investment Banking</p>
-  </footer>
-
-  <script>
-    const UNIS = [
-      // ================= ГРУППА A (NEED-BLIND ДЛЯ ИНОСТРАНЦЕВ, 100% ПОКРЫТИЕ) =================
-      {
-        name:"Harvard University",
-        country:"США", city:"Кембридж, Массачусетс",
-        group:"A", rank:1,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Economics",
-        cost:"~$90–100k/год (полная помощь)",
-        aid:"Need-blind · 100% потребности",
-        career:"Target №1 для Goldman Sachs / JP Morgan",
-        pathIB:"IB DP 40+ · SAT 1500+ · TOEFL",
-        difficulty:"Экстремальная",
-        nuance:"С российским аттестатом напрямую почти нереально — нужен IB Diploma или A-Level. С IB и полной need-based заявкой семья платит по подтверждённому доходу.",
-        img:"https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"Yale University",
-        country:"США", city:"Нью-Хейвен, Коннектикут",
-        group:"A", rank:2,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Economics · Ethics, Politics & Economics",
-        cost:"~$90–100k/год (полная помощь)",
-        aid:"Need-blind · 100% потребности (семьи <$200k часто бесплатно)",
-        career:"Один из главных фидеров в IB (Goldman, Centerview, PJT)",
-        pathIB:"IB DP · SAT / ACT обязательно · эссе",
-        difficulty:"Экстремальная",
-        nuance:"Полностью need-blind для иностранцев и 100% покрывает потребность. Требует сдачи SAT/ACT. Сильнейшая alumni-сеть в финансах.",
-        img:"https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"Princeton University",
-        country:"США", city:"Принстон, Нью-Джерси",
-        group:"A", rank:3,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Economics · Finance (Certificate)",
-        cost:"~$90–100k/год (полная помощь)",
-        aid:"Need-blind · 100% без займов",
-        career:"Топовая экономика и рекрутинг в IB / quant",
-        pathIB:"IB DP 42+ · SAT 1500+ · эссе",
-        difficulty:"Экстремальная",
-        nuance:"Need-blind для иностранцев. Покрывает 100% подтверждённой потребности без студенческих кредитов. Один из самых сильных нетворков на Уолл-стрит.",
-        img:"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"MIT",
-        country:"США", city:"Кембридж, Массачусетс",
-        group:"A", rank:4,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Course 14 · Economics + Sloan Finance",
-        cost:"~$62k tuition (медианная цена после помощи ~$11k)",
-        aid:"Need-blind · 100% потребности",
-        career:"Прямой конвейер в Goldman / JP Morgan / Citadel",
-        pathIB:"IB DP · SAT 1500+ · математика",
-        difficulty:"Экстремальная",
-        nuance:"Need-blind для всех, включая иностранцев. С российским аттестатом без IB/международных олимпиад шанс минимален.",
-        img:"https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"Stanford University",
-        country:"США", city:"Стэнфорд, Калифорния",
-        group:"A", rank:5,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Economics · Management Science & Engineering",
-        cost:"~$90–100k/год (полная помощь)",
-        aid:"Need-blind · 100% потребности",
-        career:"Финансы, PE/VC, Кремниевая долина + Уолл-стрит",
-        pathIB:"IB DP · SAT 1500+ · сильный профиль",
-        difficulty:"Экстремальная",
-        nuance:"100% покрывает подтверждённую потребность. Конкуренция среди international applicants одна из самых высоких в мире.",
-        img:"https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"Amherst College",
-        country:"США", city:"Амхерст, Массачусетс",
-        group:"A", rank:6,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Economics · Mathematics",
-        cost:"~$96k/год (полная помощь)",
-        aid:"Need-blind · 100% потребности",
-        career:"Непропорционально большое представительство в IB",
-        pathIB:"IB DP · SAT 1450–1500+ · эссе",
-        difficulty:"Очень высокая",
-        nuance:"Либерал-артс колледж №1 по доле выпускников в финансах. Need-blind для иностранцев. Менее известен в РФ, поэтому недооценён конкурентами.",
-        img:"https://images.unsplash.com/photo-1519452635265-7b1fbfd1e4e0?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"Dartmouth College",
-        country:"США", city:"Гановер, Нью-Гэмпшир",
-        group:"A", rank:7,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Economics · Quantitative Social Science",
-        cost:"~$99k/год (средняя помощь $67,791)",
-        aid:"Need-blind · 100% потребности",
-        career:"Ivy League · Tuck School · сильнейшая сеть в IB",
-        pathIB:"IB DP · SAT 1480+ · эссе",
-        difficulty:"Очень высокая",
-        nuance:"Need-blind для иностранцев. Огромная поддержка выпускников в банкинге: Dartmouth занимает топовые позиции по доле выпускников в Goldman/JP Morgan.",
-        img:"https://images.unsplash.com/photo-1580537659466-0a9bfa916a54?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"Brown University",
-        country:"США", city:"Провиденс, Род-Айленд",
-        group:"A", rank:8,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Economics · Applied Math-Economics",
-        cost:"~$90–100k/год (полная помощь)",
-        aid:"Need-blind (с Class of 2029) · 100%",
-        career:"Открытый curriculum · сильная экономика · IB",
-        pathIB:"IB DP · SAT 1470+ · эссе",
-        difficulty:"Очень высокая",
-        nuance:"Стал need-blind для иностранцев. Гибкая учебная программа позволяет совмещать экономику, математику и финансы.",
-        img:"https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"Notre Dame",
-        country:"США", city:"Нотр-Дам, Индиана",
-        group:"A", rank:9,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Mendoza Business School · Finance · Economics",
-        cost:"$67,607 tuition+fees (до помощи)",
-        aid:"Need-blind для всех · 100% без займов",
-        career:"Mendoza топ-20 США · мощная alumni-сеть в IB",
-        pathIB:"IB DP · SAT 1450+ · эссе",
-        difficulty:"Очень высокая",
-        nuance:"Need-blind для иностранцев и покрывает 100% потребности без кредитов. Один из лучших бизнес-бакалавриатов в США.",
-        img:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"Bowdoin College",
-        country:"США", city:"Брансуик, Мэн",
-        group:"A", rank:10,
-        exams:["IB","SAT"],
-        targetIB:false,
-        programs:"Economics · Government",
-        cost:"~$90k+/год (полная помощь)",
-        aid:"Need-blind · 100% потребности",
-        career:"Сильная экономика · рекрутинг в финансы и консалтинг",
-        pathIB:"IB DP · SAT 1450+ · эссе",
-        difficulty:"Очень высокая",
-        nuance:"Need-blind для иностранцев. Престижный либерал-артс колледж с очень щедрой финансовой помощью.",
-        img:"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"Washington and Lee University",
-        country:"США", city:"Лексингтон, Вирджиния",
-        group:"A", rank:11,
-        exams:["IB","SAT"],
-        targetIB:false,
-        programs:"Economics · Business Administration (Finance)",
-        cost:"~$90k+/год (полная помощь)",
-        aid:"Need-blind · 100% потребности",
-        career:"Сильные финансы и accounting · IB / PE",
-        pathIB:"IB DP · SAT 1420+ · эссе",
-        difficulty:"Высокая",
-        nuance:"Need-blind для иностранцев. Уникальная комбинация либерал-артс и сильной финансовой школы с отличным трудоустройством.",
-        img:"https://images.unsplash.com/photo-1564981797816-1043664bf78d?auto=format&fit=crop&w=800&q=80"
-      },
-
-      // ================= ГРУППА B (СИЛЬНЕЙШИЕ NEED-AWARE / TARGET IB) =================
-      {
-        name:"UPenn (Wharton)",
-        country:"США", city:"Филадельфия, Пенсильвания",
-        group:"B", rank:1,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Finance · Economics · Huntsman",
-        cost:"$73,978/год до помощи",
-        aid:"Need-aware · 100% потребности без займов",
-        career:"Главная target-школа для IB · Goldman / JP Morgan / Evercore",
-        pathIB:"IB DP 40+ · SAT 1500+ · эссе",
-        difficulty:"Экстремальная",
-        nuance:"Need-aware для иностранцев, но Quaker Commitment покрывает tuition для семей с доходом до $200k. Абсолютный №1 по рекрутингу в IB.",
-        img:"https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"Columbia University",
-        country:"США", city:"Нью-Йорк",
-        group:"B", rank:2,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Economics · Financial Economics · Columbia College",
-        cost:"~$90k+/год до помощи",
-        aid:"Need-aware · только need-based (без merit)",
-        career:"Ivy League в Нью-Йорке · физическая близость к Уолл-стрит",
-        pathIB:"IB DP · SAT 1500+ · эссе",
-        difficulty:"Экстремальная",
-        nuance:"Need-aware для иностранцев и не даёт академических стипендий, только need-based гранты + work-study. Запрос помощи снижает шансы, но карьерный лифт максимальный.",
-        img:"https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"University of Chicago",
-        country:"США", city:"Чикаго, Иллинойс",
-        group:"B", rank:3,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Economics · Business Economics",
-        cost:"~$90k+/год до помощи",
-        aid:"Need-aware · помощь есть",
-        career:"Одна из сильнейших экономических школ мира · Chicago Booth",
-        pathIB:"IB DP · SAT 1500+ · эссе",
-        difficulty:"Экстремальная",
-        nuance:"Need-aware: запрос помощи влияет на приём. Академически жёстче Wharton, но даёт мощный бэкграунд для IB и quant.",
-        img:"https://images.unsplash.com/photo-1494522855154-9297ac14b55f?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"Vanderbilt University",
-        country:"США", city:"Нашвилл, Теннесси",
-        group:"B", rank:4,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Economics · Finance · Owen GSM linkage",
-        cost:"~$90k+/год до помощи",
-        aid:"Need-aware · need + merit для иностранцев",
-        career:"Сильная экономика · банкинг в Нью-Йорке и Юге США",
-        pathIB:"IB DP · SAT 1480+ · эссе",
-        difficulty:"Очень высокая",
-        nuance:"Need-aware, но активно даёт помощь иностранцам: в Fall 2026 89 иностранцев получили need-based и/или merit-помощь.",
-        img:"https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"WashU in St. Louis",
-        country:"США", city:"Сент-Луис, Миссури",
-        group:"B", rank:5,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Olin Business School · Finance · Economics",
-        cost:"~$90k+/год до помощи",
-        aid:"Need-aware · полная подтверждённая потребность",
-        career:"Olin Business School · финансы топ-15 США",
-        pathIB:"IB DP · SAT 1480+ · эссе",
-        difficulty:"Очень высокая",
-        nuance:"Need-aware для иностранцев, но покрывает 100% подтверждённой потребности, если поступил. Очень сильный финансовый бакалавриат.",
-        img:"https://images.unsplash.com/photo-1567168544813-cc03465b4fa8?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"University of Richmond",
-        country:"США", city:"Ричмонд, Вирджиния",
-        group:"B", rank:6,
-        exams:["IB","SAT"],
-        targetIB:false,
-        programs:"Robins School · Economics · Finance · Accounting",
-        cost:"$70,725 tuition + расходы",
-        aid:"Need-aware · средняя награда иностранцу $69,900 (need + merit)",
-        career:"Сильные финансы и accounting · выход на Нью-Йорк",
-        pathIB:"IB DP · SAT 1400+ · эссе",
-        difficulty:"Высокая",
-        nuance:"Need-aware, но одна из самых щедрых школ для иностранцев: средняя комбинированная награда $69,900 покрывает почти всю стоимость.",
-        img:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=80"
-      },
-
-      // ================= ЕВРОПА / ПОРТУГАЛИЯ (КОНТЕКСТ ДЛЯ СЦЕНАРИЯ IB) =================
-      {
-        name:"Católica Lisbon (CLSBE)",
-        country:"Португалия", city:"Лиссабон",
-        group:"EU", rank:1,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Economics · Management · Finance",
-        cost:"~€8–12k/год",
-        aid:"Merit-стипендии · бюджет €15k реален",
-        career:"Топ-1 бизнес-школа Португалии · IB в Лондоне / Мадриде",
-        pathIB:"IB Diploma или российский аттестат + SAT",
-        difficulty:"Средняя / Высокая",
-        nuance:"Единственная бизнес-школа Португалии с тройной аккредитацией. Прямой мост в европейские офисы Goldman / JP Morgan.",
-        img:"https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"Nova SBE",
-        country:"Португалия", city:"Кашкайш / Лиссабон",
-        group:"EU", rank:2,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"Economics · Finance · Management",
-        cost:"~€7–11k/год",
-        aid:"Merit-стипендии · бюджет €15k закрыт",
-        career:"Сильный quantitative economics · Лондон / Мадрид",
-        pathIB:"IB Diploma / SAT + языковой сертификат",
-        difficulty:"Средняя / Высокая",
-        nuance:"Один из лучших экономфакультетов Европы по соотношению цена/качество и трудоустройству. Идеальный плацдарм, если учишься в IB в Португалии.",
-        img:"https://images.unsplash.com/photo-1548707309-dcebeab9ea9b?auto=format&fit=crop&w=800&q=80"
-      },
-      {
-        name:"Bocconi University",
-        country:"Европа", city:"Милан, Италия",
-        group:"EU", rank:3,
-        exams:["IB","SAT"],
-        targetIB:true,
-        programs:"International Economics & Finance · Finance",
-        cost:"~€14–16k/год (с merit ниже)",
-        aid:"Merit-стипендии (полное покрытие + стипендия)",
-        career:"Главный фидер IB в Европе (Лондон, Франкфурт, Милан)",
-        pathIB:"IB DP / SAT 1450+ / Bocconi Test",
-        difficulty:"Высокая",
-        nuance:"Ближайший европейский аналог Wharton по рекрутингу в IB. При хорошем SAT/IB даёт стипендию, укладываясь в бюджет.",
-        img:"https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80"
-      }
-    ];
-
-    const grid = document.getElementById('grid');
-    const summaryTitle = document.getElementById('summary-title');
-    const summaryBadges = document.getElementById('summary-badges');
-
-    const fSearch = document.getElementById('f-search');
-    const fRegion = document.getElementById('f-region');
-    const fGroup = document.getElementById('f-group');
-    const fExam = document.getElementById('f-exam');
-    const fSort = document.getElementById('f-sort');
-
-    let activeTab = 'all';
-
-    function applyTab(tab){
-      activeTab = tab;
-      document.querySelectorAll('.tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
-      });
-      if(tab === 'all'){
-        fRegion.value = 'all'; fGroup.value = 'all'; fExam.value = 'all';
-      } else if(tab === 'usa-a'){
-        fRegion.value = 'США'; fGroup.value = 'A'; fExam.value = 'all';
-      } else if(tab === 'usa-b'){
-        fRegion.value = 'США'; fGroup.value = 'B'; fExam.value = 'all';
-      } else if(tab === 'usa-all'){
-        fRegion.value = 'США'; fGroup.value = 'all'; fExam.value = 'all';
-      } else if(tab === 'europe'){
-        fRegion.value = 'all'; fGroup.value = 'EU'; fExam.value = 'all';
-      }
-      render();
-    }
-
-    function render(){
-      const q = fSearch.value.trim().toLowerCase();
-      const region = fRegion.value;
-      const group = fGroup.value;
-      const exam = fExam.value;
-      const sort = fSort.value;
-
-      let list = UNIS.filter(u => {
-        if(region !== 'all' && u.country !== region) return false;
-        if(group !== 'all' && u.group !== group) return false;
-        if(exam !== 'all' && !u.exams.includes(exam)) return false;
-        if(q && !(u.name.toLowerCase().includes(q) || u.city.toLowerCase().includes(q) || u.programs.toLowerCase().includes(q))) return false;
-        return true;
-      });
-
-      if(sort === 'name'){
-        list.sort((a,b) => a.name.localeCompare(b.name));
-      } else if(sort === 'rank'){
-        const ord = {A:1, B:2, EU:3};
-        list.sort((a,b) => (ord[a.group]-ord[b.group]) || (a.rank - b.rank));
-      } else if(sort === 'cost'){
-        list.sort((a,b) => a.cost.localeCompare(b.cost));
-      }
-
-      const countUSA = list.filter(u => u.country === 'США').length;
-      const countA = list.filter(u => u.group === 'A').length;
-      const countB = list.filter(u => u.group === 'B').length;
-
-      summaryTitle.textContent = `Подборка университетов (${list.length})`;
-      summaryBadges.innerHTML = `
-        <span class="pill wine">Всего: ${list.length}</span>
-        <span class="pill">США: ${countUSA}</span>
-        <span class="pill">Группа A (Need-blind): ${countA}</span>
-        <span class="pill">Группа B (Target IB): ${countB}</span>
-      `;
-
-      if(!list.length){
-        grid.innerHTML = `<div class="empty">По этим фильтрам ничего не найдено. Сбрось фильтр или выбери вкладку «Все».</div>`;
-        return;
-      }
-
-      grid.innerHTML = list.map(u => {
-        const groupLabel = u.group === 'A' ? 'Группа A · Need-blind' : (u.group === 'B' ? 'Группа B · Need-aware' : 'Европа · Бюджет');
-        const groupClass = u.group === 'A' ? 'group-a' : 'group-b';
-        const examTags = u.exams.map(e => `<span class="tag ${e.toLowerCase()}">${e}</span>`).join('');
-        const aidTag = `<span class="tag need">${u.group === 'A' ? '100% aid' : (u.group === 'B' ? 'Need-aware' : 'Merit')}</span>`;
-        const targetTag = u.targetIB ? `<span class="badge target">Target IB</span>` : '';
-
-        return `
-          <article class="card">
-            <div class="card-media">
-              <img src="${u.img}" alt="${u.name}" loading="lazy" onerror="this.style.display='none'">
-              <div class="media-top">
-                <span class="badge ${groupClass}">${groupLabel}</span>
-                ${targetTag}
-              </div>
-              <div class="media-bottom">
-                <div class="media-country">${u.country} · ${u.city}</div>
-                <div class="media-title">${u.name}</div>
-              </div>
-            </div>
-            <div class="card-body">
-              <div class="tags-row">
-                ${examTags}
-                ${aidTag}
-                <span class="tag">Сложность: ${u.difficulty}</span>
-              </div>
-              <div class="rows">
-                <div class="row"><span class="k">Программы</span><span class="v">${u.programs}</span></div>
-                <div class="row"><span class="k">Стоимость</span><span class="v">${u.cost}</span></div>
-                <div class="row"><span class="k">Фин. помощь</span><span class="v">${u.aid}</span></div>
-                <div class="row"><span class="k">Карьера / IB</span><span class="v">${u.career}</span></div>
-                <div class="row"><span class="k">Путь (IB)</span><span class="v">${u.pathIB}</span></div>
-              </div>
-              <div class="nuance">
-                <strong>Ключевой нюанс:</strong> ${u.nuance}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    document.querySelectorAll('.tab').forEach(btn => {
-      btn.addEventListener('click', () => applyTab(btn.dataset.tab));
-    });
-
-    [fSearch, fRegion, fGroup, fExam, fSort].forEach(el => {
-      el.addEventListener('input', render);
-      el.addEventListener('change', render);
-    });
-
+document.querySelectorAll(".tab").forEach(t => {
+  t.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    t.classList.add("active");
+    state.scenario = t.dataset.scenario;
     render();
-  </script>
+  });
+});
+document.querySelectorAll(".chip").forEach(c => {
+  c.addEventListener("click", () => {
+    const f = c.dataset.filter;
+    c.parentNode.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
+    c.classList.add("active");
+    state[f] = c.dataset.value;
+    render();
+  });
+});
+
+renderStats();
+render();
+</script>
 </body>
 </html>
